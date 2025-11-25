@@ -1,0 +1,58 @@
+uv pip install django && 
+uv run django-admin startproject todo_project . 
+&& uv run python manage.py startapp todo_app
+uv run python manage.py startapp todo_app
+
+
+python manage.py makemigrations
+python manage.py migrate
+
+
+# Copy your project to Linux home directory
+cp -r /mnt/d/workspace/datatalks-club/homework/ai-dev-tools/homework1 ~/homework1
+
+# Navigate to the new location
+cd ~/homework1/todo_project
+
+# Delete the database file
+rm db.sqlite3
+
+# Run migrations again
+python manage.py migrate
+
+# Make sure you have write permissions
+chmod 666 db.sqlite3
+chmod 777 .  # Current directory
+
+
+python manage.py createsuperuser
+
+admin@gmail.com
+
+
+echo "# ai-dev-tools" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/rafabuc/ai-dev-tools.git
+git push -u origin main
+
+
+
+
+# Run all tests
+python manage.py test
+
+# Run with verbose output
+python manage.py test --verbosity=2
+
+# Run specific test class
+python manage.py test todo_app.tests.TodoModelTest
+
+# Run specific test method
+python manage.py test todo_app.tests.TodoModelTest.test_create_todo_with_all_fields
+
+# Run with coverage (install coverage first: pip install coverage)
+coverage run --source='.' manage.py test
+coverage report

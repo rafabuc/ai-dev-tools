@@ -1,0 +1,57 @@
+{% extends 'todo_app/base.html' %}
+
+{% block title %}TODO List{% endblock %}
+
+{% block header %}My TODO List{% endblock %}
+
+{% block content %}
+<a href="{% url 'todo_create' %}" class="btn btn-primary">Create New TODO</a>
+
+<div class="filter-section">
+    <a href="{% url 'todo_list' %}" class="btn btn-warning">All</a>
+    <a href="?status=pending" class="btn btn-warning">Pending</a>
+    <a href="?status=resolved" class="btn btn-success">Resolved</a>
+</div>
+
+{% if todos %}
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Priority</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for todo in todos %}
+        <tr>
+            <td>
+                {{ todo.title }}
+                {% if todo.is_overdue %}
+                <span class="overdue">(OVERDUE!)</span>
+                {% endif %}
+            </td>
+            <td>{{ todo.get_priority_display }}</td>
+            <td>{{ todo.due_date|date:"Y-m-d H:i"|default:"No due date" }}</td>
+            <td>
+                <span class="status-{{ todo.status }}">
+                    {{ todo.get_status_display }}
+                </span>
+            </td>
+            <td>
+                <a href="{% url 'todo_update' todo.pk %}" class="btn btn-warning">Edit</a>
+                {% if todo.status == 'pending' %}
+                <a href="{% url 'todo_resolve' todo.pk %}" class="btn btn-success">Mark Resolved</a>
+                {% endif %}
+                <a href="{% url 'todo_delete' todo.pk %}" class="btn btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No TODOs yet. Create your first one!</p>
+{% endif %}
+{% endblock %}
